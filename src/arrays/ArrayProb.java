@@ -68,19 +68,78 @@ public class ArrayProb {
 
 	}
 
+	public static int removeElement(int[] nums, int val) {
+		int count = 1;
+		int start = 0;
+		for (int i = 0; i < nums.length; i++) {
+			if (nums[i] != val) {
+
+				nums[start] = nums[i];
+				start++;
+
+			}
+
+		}
+
+		System.out.println(Arrays.toString(nums));
+
+		return start;
+
+	}
+
+	public static int searchInsert(int[] nums, int target) {
+		int low = 0;
+		int high = nums.length - 1;
+		while (low <= high) {
+			int mid = low + (high - low) / 2;
+			if (nums[mid] == target) {
+				return mid;
+			} else if (nums[mid] < target) {
+				low = mid + 1;
+			} else {
+				high = mid - 1;
+			}
+		}
+		return low;
+	}
+
+	public static int lengthOfLastWord(String s) {
+		int length=0;
+		int i=s.length()-1;
+		while(i>=0&& s.charAt(i)==' ') {
+			i--;
+		}
+		while(i>=0&& s.charAt(i)!=' ') {
+			length++;
+			i--;
+		}
+		return length;
+		
+	}
+	
+	
+
 	public static void main(String[] args) {
 		// System.out.println(largetElement(new int[] { 1, 2, 3, 6, 5, 7, 8, 10 }));
 		// System.out.println(largestElementIndex(new int[] { 1, 2, 3, 6, 5, 7, 8, 10
 		// }));
 
-		int[] arr = new int[] { 1, 2, 3, 6, 5, 7, 8, 10, 4 };
-		sortArr(arr);
+		// int[] arr = new int[] { 1, 2, 3, 6, 5, 7, 8, 10, 4 };
+		// sortArr(arr);
 		// System.out.println(Arrays.toString(arr));
 		// System.out.println();
 
-		List<Integer> arr1 = Arrays.asList(1, 2, 3, 4, 5);
-		rotateLeft(2, arr1);
-		System.out.println(arr1);
+		// List<Integer> arr1 = Arrays.asList(1, 2, 3, 4, 5);
+		// rotateLeft(2, arr1);
+		// System.out.println(arr1);
+
+		// int[] nums = { 0, 1, 2, 2, 3, 0, 4, 2 };
+		// int val = 2;
+		// System.out.println(removeElement(nums, val));
+
+		String s = "Hello World bbccb  ";
+
+		System.out.println(lengthOfLastWord(s));
 	}
 
 }
