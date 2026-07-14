@@ -1,7 +1,9 @@
 package arrays;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class ArrayProb {
 
@@ -68,6 +70,19 @@ public class ArrayProb {
 
 	}
 
+	private static void reverseArray(List<Integer> list) {
+		int start = 0;
+		int end = list.size() - 1;
+		while (start < end) {
+			Integer temp = list.get(start);
+			list.set(start, list.get(end));
+			list.set(end, temp);
+			start++;
+			end--;
+		}
+
+	}
+
 	public static int removeElement(int[] nums, int val) {
 		int count = 1;
 		int start = 0;
@@ -104,20 +119,42 @@ public class ArrayProb {
 	}
 
 	public static int lengthOfLastWord(String s) {
-		int length=0;
-		int i=s.length()-1;
-		while(i>=0&& s.charAt(i)==' ') {
+		int length = 0;
+		int i = s.length() - 1;
+		while (i >= 0 && s.charAt(i) == ' ') {
 			i--;
 		}
-		while(i>=0&& s.charAt(i)!=' ') {
+		while (i >= 0 && s.charAt(i) != ' ') {
 			length++;
 			i--;
 		}
 		return length;
-		
+
 	}
-	
-	
+
+	public static int minPasses(int[] shelf) {
+
+		Objects.requireNonNull(shelf, "shelf cannot be null");
+		int len = shelf.length;
+		int[] pos = new int[len + 1];
+
+		for (int i = 0; i < len; i++) {
+			System.out.println(shelf[i]);
+			pos[shelf[i]] = i;
+
+		}
+		//System.out.println(Arrays.toString(pos));
+		//System.out.println(Arrays.toString(shelf));
+		int passes = 1;
+		for (int i = 1; i < len; i++) {
+			if (pos[i + 1] < pos[i]) {
+				passes++;
+			}
+
+		}
+		return passes;
+
+	}
 
 	public static void main(String[] args) {
 		// System.out.println(largetElement(new int[] { 1, 2, 3, 6, 5, 7, 8, 10 }));
@@ -137,9 +174,10 @@ public class ArrayProb {
 		// int val = 2;
 		// System.out.println(removeElement(nums, val));
 
-		String s = "Hello World bbccb  ";
+		int[] shelf = null;
 
-		System.out.println(lengthOfLastWord(s));
+		System.out.println(minPasses(shelf));
+
 	}
 
 }
